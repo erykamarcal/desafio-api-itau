@@ -14,9 +14,9 @@ public class TransactionService {
         this.transactionRepository = transactionRepository;
     }
 
-    public void addTransaction(TransactionRequest request){
-            Transaction newTransaction = new Transaction(request.valor(), request.dataHora());
-            transactionRepository.save(newTransaction);
+    public void addTransaction(TransactionRequest request) {
+        Transaction newTransaction = new Transaction(request.valor(), request.dataHora());
+        transactionRepository.save(newTransaction);
     }
 
     public void clearTransactions() {
