@@ -18,4 +18,8 @@ public class TransactionService {
             Transaction newTransaction = new Transaction(request.valor(), request.dataHora());
             transactionRepository.save(newTransaction);
     }
+
+    public void clearTransactions() {
+        transactionRepository.clear();
+    }
 }
