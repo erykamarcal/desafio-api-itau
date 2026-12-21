@@ -3,6 +3,8 @@ package br.com.itau.desafio_itau.service;
 import br.com.itau.desafio_itau.dto.StatisticsResponse;
 import br.com.itau.desafio_itau.model.Transaction;
 import br.com.itau.desafio_itau.repository.TransactionRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
@@ -13,6 +15,8 @@ import java.util.List;
 public class StatisticsService {
 
     private final TransactionRepository transactionRepository;
+    private static final Logger log = LoggerFactory.getLogger(StatisticsService.class);
+
 
     public StatisticsService(TransactionRepository transactionRepository) {
         this.transactionRepository = transactionRepository;
@@ -20,7 +24,10 @@ public class StatisticsService {
 
     public StatisticsResponse getStatistics(){
         OffsetDateTime limit = OffsetDateTime.now().minusSeconds(60);
+        log.debug("Calculando estatísticas a partir de {}", limit);
         List<Transaction> window = transactionRepository.findByDataHoraAfter(limit);
+        log.debug("{} transações na janela de 60 segundos", window.size());
+
 
         if (window.isEmpty()){
             return new StatisticsResponse(0,0,0,0,0);
