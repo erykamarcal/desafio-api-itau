@@ -18,7 +18,7 @@ class StatisticsServiceTest {
     @BeforeEach
     void preparar() {
         repository = new TransactionRepository();
-        service = new StatisticsService(repository);
+        service = new StatisticsService(repository,60);// janeala padrao do enunciado;
     }
 
     @Test
@@ -30,6 +30,14 @@ class StatisticsServiceTest {
         assertEquals(0.0, stats.avg());
         assertEquals(0.0, stats.min());
         assertEquals(0.0, stats.max());
+    }
+
+    @Test
+    void deveRespeitarJanelaConfiguravel() {
+        StatisticsService janelaDeDezSegundos = new StatisticsService(repository, 10);
+        repository.save(new Transaction(10.0, OffsetDateTime.now().minusSeconds(30)));
+        assertEquals(0, janelaDeDezSegundos.getStatistics().count());
+        assertEquals(1, service.getStatistics().count());
     }
 
     @Test

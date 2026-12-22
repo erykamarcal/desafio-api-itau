@@ -11,6 +11,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 @Repository
 public class TransactionRepository {
+
     private final Queue<Transaction> transactions = new ConcurrentLinkedQueue<>();
 
     public void save(Transaction transaction) {

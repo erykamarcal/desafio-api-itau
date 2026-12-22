@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@Tag(name = "Estatísticas", description = "Estatísticas dos últimos 60 segundos")
+@Tag(name = "Estatísticas", description = "Estatísticas da janela configurada")
 @RestController
 @RequestMapping("/estatistica")
 public class StatisticsController {
@@ -21,7 +21,7 @@ public class StatisticsController {
         this.statisticsService = statisticsService;
     }
 
-    @Operation(summary = "Calcula as estatísticas dos últimos 60 segundos")
+    @Operation(summary = "Calcula as estatísticas da janela configurada")
     @ApiResponse(responseCode = "200", description = "Estatísticas (tudo zero se não houver transações)")
     @GetMapping
     public ResponseEntity<StatisticsResponse> getStatistics() {
