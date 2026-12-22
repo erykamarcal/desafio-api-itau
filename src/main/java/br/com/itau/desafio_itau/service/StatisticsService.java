@@ -23,13 +23,15 @@ public class StatisticsService {
     }
 
     public StatisticsResponse getStatistics(){
+        long inicio = System.nanoTime();
+
         OffsetDateTime limit = OffsetDateTime.now().minusSeconds(60);
-        log.debug("Calculando estatísticas a partir de {}", limit);
         List<Transaction> window = transactionRepository.findByDataHoraAfter(limit);
         log.debug("{} transações na janela de 60 segundos", window.size());
 
 
         if (window.isEmpty()){
+            log.debug("Estatisticas calculadas em {} ns (0 transacoes)", System.nanoTime() - inicio);
             return new StatisticsResponse(0,0,0,0,0);
         }
 
@@ -37,6 +39,9 @@ public class StatisticsService {
         for (Transaction t : window) {
             stats.accept(t.valor());
         }
+
+        log.debug("Estatisticas calculadas em {} ns para {} transacoes",
+                System.nanoTime() - inicio, window.size());
 
         return new StatisticsResponse(
                 stats.getCount(),
